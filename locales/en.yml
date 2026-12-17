@@ -1,0 +1,6 @@
+en:
+  theme_metadata:
+    description: "Shows only the intro of long first posts in chosen categories, with a 'Read more' to reveal the rest."
+  fyers_read_more:
+    read_more: "Read more"
+    show_less: "Show less"

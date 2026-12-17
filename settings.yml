@@ -1,0 +1,71 @@
+read_more_mode:
+  type: enum
+  default: collapse_after_first_read
+  choices:
+    - collapse_after_first_read
+    - always_collapse
+  description: "collapse_after_first_read: the first visit shows the full post; once the reader reaches its end, later visits show the short version with Read more. always_collapse: always the short version."
+
+mark_read_when:
+  type: enum
+  default: first_visit
+  choices:
+    - first_visit
+    - reached_end
+  description: "When the first read counts as done. first_visit: as soon as the topic is opened once. reached_end: only after the reader scrolls to the end of the post."
+
+categories:
+  type: list
+  list_type: category
+  default: ""
+  description: "Categories where long first posts get a 'Read more'. Pick Indices and Commodities. Subcategories are included."
+
+fallback_category_names:
+  type: list
+  default: "Indices|Commodities"
+  description: "Used only when no category is picked above. Matched ignoring case."
+
+first_post_only:
+  type: bool
+  default: true
+  description: "Only shorten the first post of a topic (the explainer). Replies stay as they are."
+
+cut_before_heading:
+  type: enum
+  default: auto
+  choices:
+    - auto
+    - h2
+    - h3
+    - h4
+  description: "Cut the post just before the first section heading of this level. auto = the biggest heading used for at least 2 sections (for the Nifty 50 post: 'Objective')."
+
+fallback_visible_blocks:
+  type: integer
+  default: 4
+  min: 1
+  description: "If the post has no section headings, keep this many blocks (paragraphs, images, tables) visible."
+
+min_hidden_blocks:
+  type: integer
+  default: 3
+  min: 1
+  description: "Only add 'Read more' if at least this many blocks would be hidden, so short posts stay as written."
+
+show_less_button:
+  type: bool
+  default: true
+  description: "After expanding, show a 'Show less' button at the end of the post."
+
+peek_height:
+  type: string
+  default: "5.5em"
+  description: "How much of the next section shows (faded) before 'Read more'. 5.5em is about its heading plus one line of text."
+
+read_more_alignment:
+  type: enum
+  default: right
+  choices:
+    - right
+    - left
+  description: "Where the Read more and Show less links sit. Takes effect as soon as you save, with no re-upload."

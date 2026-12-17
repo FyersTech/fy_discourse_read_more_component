@@ -1,0 +1,61 @@
+// Theme setting, injected by Discourse as a SCSS variable. The default only
+// applies when compiled outside Discourse.
+$read_more_alignment: right !default;
+
+// Collapsed: show a short peek of the next section (its heading and about
+// one line of text), fading out into the background.
+.cooked .fyers-read-more.is-collapsed > .fyers-read-more__rest {
+  max-height: var(--fyers-read-more-peek, 5.5em);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+
+// Plain text link, no box.
+.cooked .fyers-read-more__link {
+  // On its own line, left or right per the read_more_alignment setting.
+  display: block;
+  width: fit-content;
+  @if $read_more_alignment == left {
+    margin: 0.15rem auto 0 0;
+  } @else {
+    margin: 0.15rem 0 0 auto;
+  }
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tertiary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  .discourse-no-touch &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cooked .fyers-read-more__rest > :first-child {
+  margin-top: 1rem;
+}
+
+@media print {
+  .cooked .fyers-read-more.is-collapsed > .fyers-read-more__rest {
+    max-height: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .cooked .fyers-read-more__link {
+    display: none;
+  }
+}
